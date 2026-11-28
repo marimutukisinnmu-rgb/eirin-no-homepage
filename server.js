@@ -7,9 +7,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "127.0.0.1";
 const MAX_BODY_BYTES = 12 * 1024;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT = 5;
-const requests = new Map();
 
 const allowedCategories = new Set([
   "館内のご案内",
@@ -39,18 +36,6 @@ function cleanText(value, maxLength) {
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, maxLength);
 }
 
-function isRateLimited(ip) {
-  const now = Date.now();
-  const recent = (requests.get(ip) || []).filter(time => now - time < RATE_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT) {
-    requests.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  requests.set(ip, recent);
-  return false;
-}
-
 async function readJson(req) {
   let size = 0;
   const chunks = [];
@@ -61,7 +46,6 @@ async function readJson(req) {
   }
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
-
 
 async function serveStatic(req, res) {
   const pathname = new URL(req.url, `http://${req.headers.host || "localhost"}`).pathname;
@@ -93,10 +77,6 @@ const server = http.createServer(async (req, res) => {
     const contentType = req.headers["content-type"] || "";
     if (!contentType.toLowerCase().includes("application/json")) {
       return sendJson(res, 415, { error: "JSON形式で送信してください。" });
-    }
-
-    if (isRateLimited(req.socket.remoteAddress || "unknown")) {
-      return sendJson(res, 429, { error: "送信回数が多すぎます。しばらく待ってから再度お試しください。" });
     }
 
     try {
