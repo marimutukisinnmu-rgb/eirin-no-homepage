@@ -6,8 +6,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "127.0.0.1";
-const REPOSITORY = process.env.GITHUB_REPOSITORY || "marimutukisinnmu-rgb/eirin-no-homepage";
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const MAX_BODY_BYTES = 12 * 1024;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
@@ -64,53 +62,6 @@ async function readJson(req) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
-async function createIssue({ category, nickname, details }) {
-  if (!GITHUB_TOKEN) throw new Error("GITHUB_TOKEN is not configured");
-
-  const [owner, repo] = REPOSITORY.split("/");
-  if (!owner || !repo || REPOSITORY.split("/").length !== 2) {
-    throw new Error("GITHUB_REPOSITORY must use owner/repository format");
-  }
-
-  const title = `[Web受付] ${category}`;
-  const body = [
-    "> このIssueは永遠亭Webサイトの受付フォームから自動作成されました。",
-    "> 公開リポジトリのため、この内容はインターネット上で公開されます。",
-    "> 個人情報・連絡先・健康情報などを含めないでください。",
-    "",
-    "## ご用件の種類",
-    category,
-    "",
-    "## 呼び名（任意）",
-    nickname || "未入力",
-    "",
-    "## ご用件",
-    details,
-    "",
-    "---",
-    "受付システム: Node.js local"
-  ].join("\n");
-
-  const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues`, {
-    method: "POST",
-    headers: {
-      "Accept": "application/vnd.github+json",
-      "Authorization": `Bearer ${GITHUB_TOKEN}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "Eirin-Reception-Local"
-    },
-    body: JSON.stringify({ title, body })
-  });
-
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(result.message || `GitHub API error: ${response.status}`);
-    error.status = response.status;
-    throw error;
-  }
-
-  return { number: result.number, url: result.html_url };
-}
 
 async function serveStatic(req, res) {
   const pathname = new URL(req.url, `http://${req.headers.host || "localhost"}`).pathname;
@@ -162,11 +113,18 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: "入力内容を確認してください。ご用件は5文字以上で入力してください。" });
       }
 
-      const issue = await createIssue({ category, nickname, details });
+      const reception = {
+        type: "web_reception",
+        receivedAt: new Date().toISOString(),
+        category,
+        nickname: nickname || null,
+        details
+      };
+      // サーバー標準出力へJSON形式で記録します（IPアドレスや認証情報は記録しません）。
+      console.log("[WEB_RECEPTION]", JSON.stringify(reception));
       return sendJson(res, 201, {
         ok: true,
-        issueUrl: issue.url,
-        message: `受付を登録しました（Issue #${issue.number}）。`
+        message: "受付を受け付けました。"
       });
     } catch (error) {
       if (error.message === "BODY_TOO_LARGE") {
@@ -188,7 +146,4 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`永遠亭 local server: http://${HOST}:${PORT}`);
-  if (!GITHUB_TOKEN) {
-    console.warn("GITHUB_TOKEN is not set. The site works, but Issue submission is disabled.");
-  }
 });
