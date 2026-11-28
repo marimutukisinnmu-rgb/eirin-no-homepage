@@ -1,0 +1,45 @@
+name: Web受付
+description: 永遠亭へのご用件を受付Issueとして登録します
+title: "[Web受付] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公開に関する重要なお知らせ**
+        このリポジトリは公開設定です。送信した内容はGitHub Issueとして公開され、誰でも閲覧できます。
+        本名、住所、電話番号、メールアドレス、健康情報、その他の個人情報や秘密は入力しないでください。
+  - type: checkboxes
+    id: public_notice
+    attributes:
+      label: 公開について
+      options:
+        - label: 受付内容がインターネット上に公開されることを理解しました。
+          required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: ご用件の種類
+      options:
+        - 館内のご案内
+        - 薬学・研究について（創作上の質問）
+        - Webサイトについて
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: nickname
+    attributes:
+      label: 呼び名（任意・ハンドルネームのみ）
+      description: 本名は入力しないでください。
+      placeholder: 例：月の旅人
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: ご用件
+      description: 個人情報や秘密を含めず、公開してもよい内容だけを書いてください。
+      placeholder: ご用件を入力してください。
+    validations:
+      required: true
