@@ -14,7 +14,7 @@ header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-betwee
 section{padding:85px 8%}.section-title{text-align:center;margin-bottom:42px}.section-title small{color:var(--violet);letter-spacing:.35em;font: .7rem sans-serif}.section-title h2{font-weight:400;letter-spacing:.2em;margin:.25em 0}.section-title:after{content:"";display:block;width:55px;height:1px;background:var(--silver);margin:20px auto}
 .intro{max-width:820px;margin:auto;text-align:center;color:var(--silver)}.profile,.cards{max-width:1000px;margin:auto;display:grid;gap:22px}.profile{grid-template-columns:.8fr 1.2fr;align-items:center}.moon-mark{min-height:260px;display:grid;place-items:center;border:1px solid var(--line);background:linear-gradient(145deg,#1a2949,#0a1227);font-size:6rem;color:var(--silver)}.profile p,.card p,.notice p{color:var(--muted);font-size:.9rem}.profile h3{font-size:1.7rem;font-weight:400;margin-bottom:0}.subtitle{color:var(--violet);font: .7rem sans-serif;letter-spacing:.2em}
 .shade{background:#ffffff08;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cards{grid-template-columns:repeat(3,1fr)}.card{padding:25px;border:1px solid var(--line);background:#ffffff08}.card .icon{font-size:1.7rem;color:var(--silver)}.card h3{font-weight:400}.steps{max-width:780px;margin:auto}.step{display:grid;grid-template-columns:55px 1fr;gap:15px;padding:20px 5px;border-bottom:1px solid var(--line)}.num{font-size:1.4rem;color:var(--violet)}.step h3{font-weight:400;margin:0}.step p{font-size:.88rem;color:var(--muted);margin:.25rem 0}
-.notice{max-width:780px;margin:35px auto 0;border:1px solid var(--line);padding:20px 24px;background:#ffffff08}.notice h3{font-weight:400;color:var(--silver);margin-top:0}.contact{text-align:center}.contact p{color:var(--muted)}footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted);letter-spacing:.12em}
+.notice{max-width:780px;margin:35px auto 0;border:1px solid var(--line);padding:20px 24px;background:#ffffff08}.notice h3{font-weight:400;color:var(--silver);margin-top:0}.contact{text-align:center}.contact p{color:var(--muted)}.reception-form{max-width:650px;margin:28px auto;text-align:left;display:grid;gap:16px}.reception-form>label{display:grid;gap:7px;color:var(--silver);font-size:.9rem}.reception-form input:not([type=checkbox]),.reception-form select,.reception-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#0b1530;color:#f5f7ff;font:inherit}.reception-form input:focus,.reception-form select:focus,.reception-form textarea:focus{outline:2px solid var(--violet);outline-offset:2px}.reception-form .consent{display:flex;align-items:flex-start;gap:10px;font-size:.82rem}.consent input{margin-top:7px}.reception-form button{justify-self:center;cursor:pointer}.reception-form button:disabled{opacity:.55;cursor:wait}.form-status{text-align:center;min-height:1.5em}.form-status a{text-decoration:underline;color:var(--silver)}footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted);letter-spacing:.12em}
 .reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.visible{opacity:1;transform:none}#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
 @media(max-width:720px){header{padding:12px 5%}.menu{display:block}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#0b1530;flex-direction:column;gap:0}nav.open{display:flex}nav a{padding:13px 7%;border-top:1px solid var(--line)}section{padding:65px 6%}.profile{grid-template-columns:1fr}.moon-mark{min-height:180px}.cards{grid-template-columns:1fr}.moon{width:145px;height:145px}.hero{min-height:78vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -29,7 +29,7 @@ section{padding:85px 8%}.section-title{text-align:center;margin-bottom:42px}.sec
 <section id="eirin" class="reveal"><div class="section-title"><small>INTRODUCTION</small><h2>院主紹介</h2></div><div class="profile"><div class="moon-mark" aria-hidden="true">☾</div><div><h3>八意 永琳</h3><div class="subtitle">YAGOKORO EIRIN</div><p>永遠亭で薬学・医学を研究する月の賢者。豊富な知識と経験を持ち、薬の調合や相談に携わっています。</p><p>「困ったことがあれば、遠慮なく相談してちょうだい。私に答えられることなら、力になりましょう。」</p></div></div></section>
 <section id="service" class="shade reveal"><div class="section-title"><small>INFORMATION</small><h2>ご案内</h2></div><div class="cards"><article class="card"><div class="icon">☾</div><h3>健康についてのご相談</h3><p>健康や身体についての一般的なご相談窓口をご案内します。</p></article><article class="card"><div class="icon">⚗</div><h3>薬学研究</h3><p>薬学に関する知識や研究についてご案内します。</p></article><article class="card"><div class="icon">✧</div><h3>館内のご案内</h3><p>永遠亭の施設や、館内での過ごし方をご案内します。</p></article></div></section>
 <section id="visitor" class="reveal"><div class="section-title"><small>VISITOR GUIDE</small><h2>外来のお客様へ</h2></div><div class="steps"><div class="step"><div class="num">01</div><div><h3>ご来訪前に</h3><p>永遠亭は迷いの竹林の奥にございます。道中には十分ご注意ください。</p></div></div><div class="step"><div class="num">02</div><div><h3>受付</h3><p>到着されましたら、受付でご用件をお伝えください。</p></div></div><div class="step"><div class="num">03</div><div><h3>ご相談</h3><p>ご相談内容を整理しておくと、案内が円滑になります。</p></div></div><div class="step"><div class="num">04</div><div><h3>館内でのお願い</h3><p>研究室など関係者専用区域への立ち入りはご遠慮ください。</p></div></div></div><aside class="notice"><h3>ご確認ください</h3><p>このページは東方Projectの世界観をもとにしたファン創作です。実在の医療機関・診療サービスではありません。体調についての相談は、現実の医療機関や専門家をご利用ください。</p></aside></section>
-<section class="contact shade reveal"><div class="section-title"><small>CONTACT</small><h2>受付</h2></div><p>ご用件は受付の鈴仙までお申し付けください。</p><p>受付内容はGitHub Issueとして登録され、公開リポジトリ上で誰でも閲覧できます。個人情報や秘密、健康に関する情報は入力しないでください。</p><div class="actions"><a class="btn primary" href="https://github.com/marimutukisinnmu-rgb/eirin-no-homepage/issues/new?template=web-reception.yml" target="_blank" rel="noopener noreferrer">GitHubで受付する</a><a class="btn" href="#visitor">外来案内を確認する</a></div></section>
+<section class="contact shade reveal"><div class="section-title"><small>CONTACT</small><h2>受付</h2></div><p>ご用件は受付の鈴仙までお申し付けください。</p><p>送信内容は公開GitHub Issueとして登録されます。誰でも閲覧できるため、本名・住所・連絡先・健康情報・秘密は入力しないでください。</p><form id="reception-form" class="reception-form"><label>ご用件の種類<select name="category" required><option value="">選択してください</option><option>館内のご案内</option><option>薬学・研究について（創作上の質問）</option><option>Webサイトについて</option><option>その他</option></select></label><label>呼び名（任意・ハンドルネームのみ）<input name="nickname" maxlength="40" placeholder="例：月の旅人"></label><label>ご用件<textarea name="details" rows="5" minlength="5" maxlength="3000" required placeholder="公開してもよい内容だけを入力してください。"></textarea></label><label class="consent"><input type="checkbox" name="consent" required><span>受付内容が公開GitHub Issueとして登録され、誰でも閲覧できることを理解しました。</span></label><button class="btn primary" type="submit" id="reception-submit">受付を送信する</button><p id="reception-status" class="form-status" role="status" aria-live="polite"></p></form><div class="actions"><a class="btn" href="#visitor">外来案内を確認する</a></div></section>
 </main>
 <footer><p>永遠亭 — ETERNAL RESIDENCE</p><p>Fan-made page inspired by Touhou Project.</p><p>月の光が、あなたの道を照らしますように。</p></footer>
 <script>
@@ -54,6 +54,48 @@ section{padding:85px 8%}.section-title{text-align:center;margin-bottom:42px}.sec
     });
   }, {threshold: 0.12});
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const receptionForm = document.querySelector('#reception-form');
+  if (receptionForm) {
+    const submitButton = document.querySelector('#reception-submit');
+    const status = document.querySelector('#reception-status');
+    receptionForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!receptionForm.reportValidity()) return;
+      const form = new FormData(receptionForm);
+      const payload = {
+        category: form.get('category'),
+        nickname: form.get('nickname'),
+        details: form.get('details'),
+        consent: form.get('consent') === 'on'
+      };
+      submitButton.disabled = true;
+      status.textContent = '受付を登録しています…';
+      try {
+        const response = await fetch('/api/reception', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || '受付に失敗しました。');
+        status.textContent = result.message + ' ';
+        if (result.issueUrl) {
+          const link = document.createElement('a');
+          link.href = result.issueUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = '受付Issueを確認';
+          status.append(link);
+        }
+        receptionForm.reset();
+      } catch (error) {
+        status.textContent = error.message + ' 入力内容を確認して再度お試しください。';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
 
   const canvas = document.querySelector('#stars');
   const ctx = canvas.getContext('2d');
