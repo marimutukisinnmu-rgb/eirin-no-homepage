@@ -29,7 +29,7 @@ section{padding:85px 8%}.section-title{text-align:center;margin-bottom:42px}.sec
 <section id="eirin" class="reveal"><div class="section-title"><small>INTRODUCTION</small><h2>院主紹介</h2></div><div class="profile"><div class="moon-mark" aria-hidden="true">☾</div><div><h3>八意 永琳</h3><div class="subtitle">YAGOKORO EIRIN</div><p>永遠亭で薬学・医学を研究する月の賢者。豊富な知識と経験を持ち、薬の調合や相談に携わっています。</p><p>「困ったことがあれば、遠慮なく相談してちょうだい。私に答えられることなら、力になりましょう。」</p></div></div></section>
 <section id="service" class="shade reveal"><div class="section-title"><small>INFORMATION</small><h2>ご案内</h2></div><div class="cards"><article class="card"><div class="icon">☾</div><h3>健康についてのご相談</h3><p>健康や身体についての一般的なご相談窓口をご案内します。</p></article><article class="card"><div class="icon">⚗</div><h3>薬学研究</h3><p>薬学に関する知識や研究についてご案内します。</p></article><article class="card"><div class="icon">✧</div><h3>館内のご案内</h3><p>永遠亭の施設や、館内での過ごし方をご案内します。</p></article></div></section>
 <section id="visitor" class="reveal"><div class="section-title"><small>VISITOR GUIDE</small><h2>外来のお客様へ</h2></div><div class="steps"><div class="step"><div class="num">01</div><div><h3>ご来訪前に</h3><p>永遠亭は迷いの竹林の奥にございます。道中には十分ご注意ください。</p></div></div><div class="step"><div class="num">02</div><div><h3>受付</h3><p>到着されましたら、受付でご用件をお伝えください。</p></div></div><div class="step"><div class="num">03</div><div><h3>ご相談</h3><p>ご相談内容を整理しておくと、案内が円滑になります。</p></div></div><div class="step"><div class="num">04</div><div><h3>館内でのお願い</h3><p>研究室など関係者専用区域への立ち入りはご遠慮ください。</p></div></div></div><aside class="notice"><h3>ご確認ください</h3><p>このページは東方Projectの世界観をもとにしたファン創作です。実在の医療機関・診療サービスではありません。体調についての相談は、現実の医療機関や専門家をご利用ください。</p></aside></section>
-<section class="contact shade reveal"><div class="section-title"><small>CONTACT</small><h2>受付</h2></div><p>ご用件は受付の鈴仙までお申し付けください。</p><p>送信内容は公開GitHub Issueとして登録されます。誰でも閲覧できるため、本名・住所・連絡先・健康情報・秘密は入力しないでください。</p><form id="reception-form" class="reception-form"><label>ご用件の種類<select name="category" required><option value="">選択してください</option><option>館内のご案内</option><option>薬学・研究について（創作上の質問）</option><option>Webサイトについて</option><option>その他</option></select></label><label>呼び名（任意・ハンドルネームのみ）<input name="nickname" maxlength="40" placeholder="例：月の旅人"></label><label>ご用件<textarea name="details" rows="5" minlength="5" maxlength="3000" required placeholder="公開してもよい内容だけを入力してください。"></textarea></label><label class="consent"><input type="checkbox" name="consent" required><span>受付内容が公開GitHub Issueとして登録され、誰でも閲覧できることを理解しました。</span></label><button class="btn primary" type="submit" id="reception-submit">受付を送信する</button><p id="reception-status" class="form-status" role="status" aria-live="polite"></p></form><div class="actions"><a class="btn" href="#visitor">外来案内を確認する</a></div></section>
+<section class="contact shade reveal"><div class="section-title"><small>CONTACT</small><h2>受付</h2></div><p>ご用件は受付の鈴仙までお申し付けください。</p><p>送信内容は受付サーバーのログに記録され、サーバー管理者が確認できます。ログの保存期間は運用環境の設定に依存します。本名・住所・連絡先・健康情報・秘密は入力しないでください。</p><form id="reception-form" class="reception-form"><label>ご用件の種類<select name="category" required><option value="">選択してください</option><option>館内のご案内</option><option>薬学・研究について（創作上の質問）</option><option>Webサイトについて</option><option>その他</option></select></label><label>呼び名（任意・ハンドルネームのみ）<input name="nickname" maxlength="40" placeholder="例：月の旅人"></label><label>ご用件<textarea name="details" rows="5" minlength="5" maxlength="3000" required placeholder="公開してもよい内容だけを入力してください。"></textarea></label><label class="consent"><input type="checkbox" name="consent" required><span>入力内容が受付サーバーのログに記録され、サーバー管理者が確認できることを理解しました。</span></label><button class="btn primary" type="submit" id="reception-submit">受付を送信する</button><p id="reception-status" class="form-status" role="status" aria-live="polite"></p></form><div class="actions"><a class="btn" href="#visitor">外来案内を確認する</a></div></section>
 </main>
 <footer><p>永遠亭 — ETERNAL RESIDENCE</p><p>Fan-made page inspired by Touhou Project.</p><p>月の光が、あなたの道を照らしますように。</p></footer>
 <script>
@@ -79,15 +79,7 @@ section{padding:85px 8%}.section-title{text-align:center;margin-bottom:42px}.sec
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || '受付に失敗しました。');
-        status.textContent = result.message + ' ';
-        if (result.issueUrl) {
-          const link = document.createElement('a');
-          link.href = result.issueUrl;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.textContent = '受付Issueを確認';
-          status.append(link);
-        }
+        status.textContent = result.message;
         receptionForm.reset();
       } catch (error) {
         status.textContent = error.message + ' 入力内容を確認して再度お試しください。';
