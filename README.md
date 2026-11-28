@@ -5,19 +5,11 @@
 ## 必要環境
 
 - Node.js 20以上
-- GitHubのfine-grained personal access token
-  - 対象リポジトリ：このリポジトリ
-  - Repository permissions: Issues = Read and write
 
 ## 起動
 
 ```bash
 cp .env.example .env
-```
-
-.env の `GITHUB_TOKEN` にトークンを設定し、次を実行します。
-
-```bash
 npm run dev
 ```
 
@@ -26,13 +18,14 @@ npm run dev
 ## API
 
 - `GET /api/health` - ヘルスチェック
-- `POST /api/reception` - GitHub Issueを作成
+- `POST /api/reception` - 受付内容をサーバー標準出力（stdout）へJSON形式で記録
 
-受付フォームから送信された内容は公開リポジトリのIssueになります。フォームにも注意書きを表示し、個人情報・連絡先・健康情報などを入力しないよう案内してください。
+受付を送信すると、Node.jsを起動したターミナルに `[WEB_RECEPTION]` とJSONデータが表示されます。GitHub Issuesや外部データベースには送信しません。
 
-## セキュリティ
+## ログとプライバシー
 
-- トークンはサーバー側の環境変数だけに保存します。
-- 実際の `.env` はGitにコミットしません。
-- 公開Issueに個人情報や秘密を書かないでください。
-- この簡易サーバーのインメモリ制限は開発用です。本番公開時はCloudflare側でTurnstile、レート制限、入力検証を改めて実装してください。
+- ログには受付日時、カテゴリ、任意の呼び名、本文が含まれます。
+- IPアドレスや認証情報は受付ログに含めません。
+- 本番環境ではホスティング事業者のログ保存・閲覧権限・保持期間を確認してください。
+- 本名、住所、電話番号、メールアドレス、健康情報、その他の秘密は入力しないようフォームで案内してください。
+- この簡易サーバーのインメモリレート制限は開発用です。本番公開時はCloudflare側でTurnstile、レート制限、入力検証を実装してください。
